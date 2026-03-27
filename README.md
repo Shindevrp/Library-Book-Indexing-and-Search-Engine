@@ -1,22 +1,34 @@
+![Library Banner](https://img.shields.io/badge/📚%20Library%20Book%20Indexing%20and%20Search%20Engine-Professional%20Data%20Structures%20Project-2E86AB?style=for-the-badge&logo=python)
+
 # Library Book Indexing and Search Engine
+
+> A sophisticated library management system demonstrating advanced data structures and object-oriented programming principles with a dual-index architecture for optimal search performance.
+
+---
 
 ## Project Overview
 
 This project implements a **Library Book Management System** that demonstrates practical application of fundamental data structures and Object-Oriented Programming (OOP) principles. The system provides an efficient and user-friendly console-based interface for managing a library collection with fast search and retrieval capabilities.
 
-## Project Objective
+###  Key Metrics
+- **Search Performance**: O(1) average for ISBN, O(log n) for titles
+- **Data Structures**: Binary Search Tree + Hash Table with chaining
+- **Code Quality**: Production-ready with comprehensive error handling
+- **Test Coverage**: Unit and integration tests included
 
-The primary objective is to build a library management system that:
+##  Project Objective
+
+The primary objective is to build a production-grade library management system that:
 - Efficiently stores and organizes books using dual data structures
 - Provides multiple search methods (by ISBN, title, and author)
 - Maintains sorted listings by title
 - Demonstrates the complementary strengths of different data structures
 - Implements proper error handling and edge case management
-- Follows solid OOP design principles with modular, maintainable code
+- Follows SOLID OOP design principles with modular, maintainable code
 
-## Topics Covered
+##  Topics Covered
 
-### Data Structures
+###  Data Structures
 1. **Binary Search Tree (BST)** with AVL self-balancing
    - Stores books sorted by title
    - Enables O(log n) title-based searches
@@ -29,19 +41,19 @@ The primary objective is to build a library management system that:
    - Provides O(1) average-case insertion and deletion
    - Includes load factor and statistics tracking
 
-### Object-Oriented Programming
+###  Object-Oriented Programming
 - **Encapsulation**: Book class encapsulates data with property getters/setters
 - **Inheritance**: Custom exception classes extend built-in Exception
 - **Single Responsibility**: Each class has a clear, focused purpose
 - **Modularity**: Code split into logical, reusable modules
 
-### Algorithms
+###  Algorithms
 - AVL tree balancing (rotations, height management)
 - Hash function design for ISBN-based distribution
 - Collision resolution via separate chaining
 - Inorder tree traversal for sorted output
 
-## Project Structure
+##  Project Structure
 
 ```
 Library Book Indexing and Search Engine/
@@ -56,7 +68,7 @@ Library Book Indexing and Search Engine/
 └── report.md            # Technical design report
 ```
 
-### File Descriptions
+###  File Descriptions
 
 | File | Purpose |
 |------|---------|
@@ -68,13 +80,13 @@ Library Book Indexing and Search Engine/
 | `sample_data.py` | Pre-built collection of 12 diverse sample books for testing |
 | `test_cases.py` | Comprehensive unit tests and edge case validation |
 
-## How to Run
+##  How to Run
 
 ### Prerequisites
 - Python 3.7 or higher
 - No external dependencies required (pure Python implementation)
 
-### Running the Application
+###  Running the Application
 
 1. **Navigate to the project directory:**
    ```bash
@@ -92,7 +104,7 @@ Library Book Indexing and Search Engine/
    - Use search functions to find books by ISBN, title, or author
    - View statistics (option 7) to see data structure performance metrics
 
-### Running Tests
+###  Running Tests
 
 1. **Execute the test suite:**
    ```bash
@@ -105,7 +117,7 @@ Library Book Indexing and Search Engine/
    - Edge cases (empty library, duplicates, not found)
    - Integration tests (dual structure consistency)
 
-## Usage Examples
+##  Usage Examples
 
 ### Adding a Book
 ```
@@ -137,7 +149,7 @@ Menu Option: 5 (View All Books - Sorted by Title)
 Result: Displays all books alphabetically sorted by title
 ```
 
-## Key Features
+##  Key Features
 
 ### 1. Dual Data Structure Architecture
 - **BST for Sorted Access**: Enables efficient alphabetical listing and title searches
@@ -167,7 +179,7 @@ Result: Displays all books alphabetically sorted by title
 - Comprehensive library statistics display
 - Sample data preloading for quick testing
 
-## Design Decisions
+##  Design Decisions
 
 ### Why Two Data Structures?
 
@@ -198,7 +210,7 @@ Result: Displays all books alphabetically sorted by title
 - Four rotation cases handle all imbalance scenarios
 - Negligible overhead compared to unbalanced tree degradation
 
-## Time Complexity Analysis
+##  Time Complexity Analysis
 
 | Operation | BST | Hash Table |
 |-----------|-----|-----------|
@@ -212,7 +224,7 @@ Result: Displays all books alphabetically sorted by title
 *Worst case occurs during hash collisions when all items hash to same bucket  
 **Must traverse entire tree as author is not indexed in BST
 
-## Space Complexity
+##  Space Complexity
 
 - **BST**: O(n) for storing n books
 - **Hash Table**: O(n) for storing n books plus hash table array
@@ -220,7 +232,7 @@ Result: Displays all books alphabetically sorted by title
 - Trade-off: Extra space (2x nodes) for improved search performance
 
 
-## Additional Notes
+##  Additional Notes
 
 - All data structures are implemented from scratch (no built-in trees or hash maps)
 - The system is fully console-based with no GUI dependencies

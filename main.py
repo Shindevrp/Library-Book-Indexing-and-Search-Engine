@@ -1,10 +1,4 @@
-"""
-main.py - Console-based menu-driven interface for the Library System
 
-Provides an interactive command-line interface for users to interact with
-the LibrarySystem. Handles user input, displays results, and manages the
-overall flow of the application.
-"""
 
 from library import LibrarySystem
 from book import BookNotFoundException, DuplicateISBNException
@@ -12,20 +6,19 @@ from sample_data import get_sample_books
 
 
 def clear_screen():
-    """Clear the console screen."""
     import os
     os.system('clear' if os.name == 'posix' else 'cls')
 
 
 def print_header():
-    """Print the application header."""
+  
     print("\n" + "="*70)
     print(" "*15 + "LIBRARY BOOK INDEXING AND SEARCH ENGINE")
     print("="*70 + "\n")
 
 
 def print_menu():
-    """Print the main menu options."""
+
     print("\n" + "-"*70)
     print("MAIN MENU")
     print("-"*70)
@@ -43,16 +36,7 @@ def print_menu():
 
 
 def get_input_with_validation(prompt, input_type=str):
-    """
-    Get user input with type validation.
     
-    Args:
-        prompt (str): The input prompt to display
-        input_type (type): The expected type for validation
-        
-    Returns:
-        The validated input converted to the specified type
-    """
     while True:
         try:
             user_input = input(prompt).strip()
@@ -73,12 +57,7 @@ def get_input_with_validation(prompt, input_type=str):
 
 
 def add_book_menu(library):
-    """
-    Handle adding a new book to the library.
     
-    Args:
-        library (LibrarySystem): The library system instance
-    """
     print("\n" + "+"*70)
     print("ADD NEW BOOK")
     print("+"*70)
@@ -103,12 +82,7 @@ def add_book_menu(library):
 
 
 def search_by_isbn_menu(library):
-    """
-    Handle searching for a book by ISBN.
     
-    Args:
-        library (LibrarySystem): The library system instance
-    """
     print("\n" + "+"*70)
     print("SEARCH BY ISBN")
     print("+"*70)
@@ -127,12 +101,7 @@ def search_by_isbn_menu(library):
 
 
 def search_by_title_menu(library):
-    """
-    Handle searching for a book by title.
     
-    Args:
-        library (LibrarySystem): The library system instance
-    """
     print("\n" + "+"*70)
     print("SEARCH BY TITLE")
     print("+"*70)
@@ -151,12 +120,7 @@ def search_by_title_menu(library):
 
 
 def search_by_author_menu(library):
-    """
-    Handle searching for books by author.
     
-    Args:
-        library (LibrarySystem): The library system instance
-    """
     print("\n" + "+"*70)
     print("SEARCH BY AUTHOR")
     print("+"*70)
@@ -176,25 +140,20 @@ def search_by_author_menu(library):
 
 
 def view_all_books_menu(library):
-    """
-    Handle viewing all books sorted by title.
-    
-    Args:
-        library (LibrarySystem): The library system instance
-    """
+   
     print("\n" + "+"*70)
     print("ALL BOOKS (SORTED BY TITLE)")
     print("+"*70)
     
     try:
-        # Get sample books directly from sample_data
+        
         sample_books = get_sample_books()
         
         if not sample_books:
             print("\n✗ No books available to display.")
             return
         
-        # Sort books by title (case-insensitive)
+       
         sorted_books = sorted(sample_books, key=lambda x: x['title'].lower())
         
         print(f"\n✓ Total books available: {len(sorted_books)}\n")
@@ -214,12 +173,7 @@ def view_all_books_menu(library):
 
 
 def remove_book_menu(library):
-    """
-    Handle removing a book from the library by ISBN.
-    
-    Args:
-        library (LibrarySystem): The library system instance
-    """
+   
     print("\n" + "+"*70)
     print("REMOVE A BOOK")
     print("+"*70)
@@ -238,22 +192,12 @@ def remove_book_menu(library):
 
 
 def library_stats_menu(library):
-    """
-    Display library statistics and system information.
-    
-    Args:
-        library (LibrarySystem): The library system instance
-    """
+   
     print(library.display_library_info())
 
 
 def load_sample_books_menu(library):
-    """
-    Load sample books into the library for demonstration.
     
-    Args:
-        library (LibrarySystem): The library system instance
-    """
     print("\n" + "+"*70)
     print("LOADING SAMPLE BOOKS")
     print("+"*70)
@@ -282,12 +226,7 @@ def load_sample_books_menu(library):
 
 
 def clear_library_menu(library):
-    """
-    Clear all books from the library.
     
-    Args:
-        library (LibrarySystem): The library system instance
-    """
     print("\n" + "+"*70)
     print("CLEAR LIBRARY")
     print("+"*70)
@@ -302,18 +241,17 @@ def clear_library_menu(library):
 
 
 def main():
-    """Main function to run the Library System application."""
+    
     
     clear_screen()
     print_header()
     
-    # Create the library system
+    
     library = LibrarySystem()
     
     print("Welcome to the Library Book Indexing and Search Engine!")
     print("This system uses Binary Search Tree and Hash Table for efficient operations.")
     
-    # Main loop
     while True:
         print_menu()
         choice = input("Enter your choice (0-9): ").strip()

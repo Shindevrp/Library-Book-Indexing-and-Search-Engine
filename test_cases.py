@@ -1,9 +1,4 @@
-"""
-test_cases.py - Comprehensive unit and integration tests
 
-Tests all components: Book, BST, HashTable, and LibrarySystem.
-Covers normal operations, edge cases, and error conditions.
-"""
 
 import sys
 from io import StringIO
